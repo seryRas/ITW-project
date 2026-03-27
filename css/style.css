@@ -24,7 +24,7 @@
  * 
  * Add your result and description of the result.
  */
-
+    
 @font-face {
     font-family: 'Amador';
     src: url('../font/amador.ttf') format('truetype');
@@ -43,6 +43,77 @@ body {
     background-image: url('../img/others/bg.jpg');
 
 }
+
+p {
+    text-align: justify;
+    text-indent: 1.5rem;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+aside {
+    position: relative;
+}
+
+aside::before {
+    content: "\f0c4";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+
+    position: absolute;
+    top: -0.6rem;
+    left: 1rem;
+    font-size: 1rem;
+
+}
+
+p strong {
+    color: black;
+}
+
+p:first-of-type {
+    text-indent: 0;
+}
+
+
+h2 {
+    display: none;
+}
+
+h3 {
+    font-size: 3rem;
+    text-align: center;
+    text-transform: capitalize;
+    font-variant: small-caps;
+}
+
+
+
+img {
+    box-shadow: 0 0 10px black;
+    filter: sepia(100%) grayscale(50%);
+    width: 100%;
+
+    transition: box-shadow 500ms ease, filter 500ms ease;
+    will-change:  box-shadow, filter;
+
+
+    
+}
+
+a {
+    transition:color 500ms ease;
+    will-change:  color;
+
+}
+
+img:hover {
+    filter: none;
+    box-shadow: 0 0 25px black;
+}
+
+
+/*header*/
 
 header::before {
     content: "";
@@ -69,7 +140,7 @@ header {
     background-image: conic-gradient(white);
 
     box-shadow: inset 0 0 400px #d1c8bf, 
-                inset 0 0 10px black,
+                inset 0 0 40px black,
                 0px 5px 10px black,
                 5px 0px 10px black,
                 0px -5px 10px black,
@@ -88,9 +159,6 @@ header {
     z-index: 50;
 }
 
-.weather h2 {
-    display: none;
-}
 
 .weather section {
     display: grid;
@@ -103,6 +171,10 @@ header {
     align-items: center;
     text-align: center;
     min-width: 80px;
+    transition:color 500ms ease;
+    will-change:  color;
+
+
 }
 
 .weather section h3 { 
@@ -114,6 +186,7 @@ header {
 
 .weather p[data-type] {
     grid-area: icon;
+    text-indent: 0;
     width: 28px;
     height:28px;
     margin: 0;
@@ -131,6 +204,7 @@ header {
 
 .weather p:not([data-type]) {
     grid-area: temp;
+    text-indent: 0;
     margin: 0;
     font-size: 1.05rem;
 }
@@ -169,6 +243,16 @@ header {
     bottom: 5.5rem;
     right:4rem;
     font-size: 1.5rem;
+    transition:color 500ms ease;
+    will-change:  color;
+
+
+}
+.price::after{
+    transition:color 500ms ease;
+    will-change:  color;
+
+
 }
 
 .price:hover {
@@ -230,6 +314,23 @@ h1 span:first-of-type {
     padding-top: 0;
 }
 
+body.scrolled header > nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000000000;
+    background-image: conic-gradient(white);
+
+    box-shadow: inset 0 0 400px #d1c8bf, 
+                inset 0 0 40px black,
+                0px 5px 10px black,
+                5px 0px 10px black,
+                0px -5px 10px black,
+                -5px 0px 10px black;
+
+}
+
 header > nav ul {
     display: flex;
     margin-bottom: 0;
@@ -239,7 +340,7 @@ header > nav ul {
 }
 header > nav li{
     display: block;
-    font-size: 1.5rem;
+    font-size: 2rem;
     
 }
 
@@ -253,11 +354,13 @@ header > nav li a:hover {
 }
 
 
+/*body part*/
+
 main section {
-    background-image: conic-gradient(white);
+    background-image: conic-gradient(white 0deg, white 90deg, #f2ebe4 90deg, white 105deg,  white 130deg, #f3ece5 180deg, white 180deg, white 260deg, #f0e9e1 270deg, white 270deg, white 350deg, #f2ebe4 360deg);
 
     box-shadow: inset 0 0 400px #d1c8bf, 
-                inset 0 0 10px black,
+                inset 0 0  50px black,
                 0px 5px 10px black,
                 5px 0px 10px black,
                 0px -5px 10px black,
@@ -269,8 +372,1759 @@ main section {
    
 }
 
-main section h2 {
-    margin-top: 0;
+
+/*second page*/
+
+#latest {
+    padding-left: 4rem;
+    padding-right: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+}
+
+
+#latest h3 {
+    column-span: all;
+    font-size: 3rem;
+    text-transform: capitalize;
+    font-variant: small-caps;
+    margin-bottom: 1rem;
+}
+
+
+#latest article {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid #ccc;
+    display: block  ;
+    text-align: center;
+
+}
+
+
+
+#latest p {
+    font-size: 1.2rem;
+}
+
+
+#latest p:first-of-type::first-letter {
+    font-size: 150%;
+    color:black;
+    font-style: bold;
+    font-weight: bolder;
+}
+
+
+/*third page*/
+
+
+#stories {
+    display: grid;
+    grid-template-areas: "story1 story2"
+                         "story3 story3";
+    grid-template-columns: 1.05fr 2fr;
+    column-gap: 1rem;
+    padding: 4rem;
+    
+
+
+}
+
+
+#stories p {
+    font-size: 1.2rem;
+}
+
+#stories p:first-of-type::first-letter {
+    font-size: 150%;
+    color:black;
+    font-style: bold;
+    font-weight: bolder;
+}
+
+#stories article h3 {
+    margin: 5px
+}
+
+#stories article:nth-of-type(2) h3{
+    font-size: 2rem;
+}
+#stories article:nth-of-type(3) h3{
+    font-size: 2rem;
+}
+
+
+#stories article:nth-of-type(1) {
+    grid-area: story3;
+}
+
+
+#stories article:nth-of-type(2) {
+    grid-area: story1;
+    border-right: 1px solid #ccc;
+    padding-right: 1rem;
+
+}
+
+#stories article:nth-of-type(3) {
+    grid-area: story2;
+}
+
+#stories aside {
+    float: right;
+    border: 2px dashed black;
+    padding:0.4rem;
+    width:47%;
+    margin: 0.8rem;
+    margin-right: 0;
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    
+
+}
+
+
+#stories aside h3 {
+    text-transform: none;
+    font-variant: normal;
+    font-family: Courgette, cursive;
+}
+
+#stories aside span {
+    font-style: bold;
+    font-weight: bolder;
+    padding-bottom: 0.5rem;
+}
+
+#stories aside img {
+    margin-top: 1rem;
+}
+
+#stories aside p {
+    text-indent: 0;
+    margin-top: 1.7rem;
+    margin-bottom: 1.7rem;
+
+}
+
+#stories aside p:nth-of-type(1) {
+    text-align: justify;
+    font-size: 0.9rem;
+}
+
+#stories aside p:nth-of-type(2) {
+    text-align: center;
+}
+
+
+#stories aside p:nth-of-type(3) {
+    text-align: justify;
+    font-size: 0.9rem;
+}
+
+#stories aside p:nth-of-type(4) {
+    font-family: Courgette, cursive;
+    text-align: center;
+}
+
+
+#stories aside p:first-of-type::first-letter {
+    font-size: 100%;
+    font-style: normal;
+    font-weight: normal;
+}
+
+#stories article:first-of-type {
+    column-count: 2;
+    column-rule: 1px solid #ccc;
+
+}
+
+#stories article:first-of-type h3 {
+    column-span: all;
+}
+
+#stories article:first-of-type a {
+    text-decoration: none;
+    color:black;
+    
+}
+
+#stories article:first-of-type a strong {
+    transition:color 500ms ease;
+    will-change:  color;
+
+
+}
+
+
+#stories article:first-of-type a:hover strong{
+    text-decoration: underline;
+    color: darkred;
+}
+
+/*fourth page*/
+
+#opinions {
+    display: grid;
+    position: relative;
+    grid-template-areas: "man1 man2 man3 man4"
+                         "ad1  ad1  ad2  ad2";
+    column-gap: 1rem;
+    row-gap: 2rem;
+    grid-template-columns: minmax(0, 450px) minmax(0, 450px) minmax(0, 450px) minmax(0, 450px);
+    padding: 4rem;
+    padding-top: 5rem;
+    align-items: start;
+}
+
+
+#opinions h2 {
+    display: block;
+    position: absolute;
+    font-size: 3rem;
+    top: 0.5rem;
+    left: 4rem;
+    
+    
+}
+
+#opinions h2:hover::after {
+    color:darkred;
+}
+
+#opinions h2::after {
+    content: "\f075";
+    font-weight: 400;
+    font-family: "Font Awesome 6 Free";
+    position: relative;
+    top: -1rem;
+    left: 0.5rem;    
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+
+#opinions article {
+    display: grid;
+    grid-template-areas: "name"
+                         "pic"
+                         "text";
+}
+
+#opinions article h3 {
+    font-size: 1rem;
+    grid-area: name;
+}
+
+#opinions article p {
+    grid-area: text;
+    text-align: center;
+}
+
+#opinions article:nth-of-type(1){
+    grid-area: man1;
+}
+#opinions article:nth-of-type(2){
+    grid-area: man2;
+    
+}
+#opinions article:nth-of-type(3){
+    grid-area: man3;
+    
+}
+#opinions article:nth-of-type(4){
+    grid-area: man4;
+    
+}
+
+#opinions aside {
+    height: 93%;
+
+}
+#opinions aside:first-of-type {
+    grid-area: ad1;
+    column-count: 2;
+    column-gap: 0.5rem;
+    font-family: Roboto, sans-serif;
+    border: 2px dashed black;
+    padding: 0.5rem;
+}
+#opinions aside:last-of-type {
+    grid-area: ad2;
+    font-family: Roboto, sans-serif;
+    border: 2px dashed black;
+    padding: 0.5rem;
+}
+
+#opinions img {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    object-fit: cover;
+    grid-area: pic;
+    transition:filter 500ms ease, box-shadow 500ms ease, transform 500ms ease;
+    will-change: transform;
+
+
+}
+
+#opinions img:hover {
+    transform: translateY(-6px);
+    filter: none;
+    box-shadow: 0 0 25px black;
+}
+
+
+
+#opinions aside h3 {
+    column-span: all;
+    font-variant: normal;
+    text-transform: none;
+    font-size: 2rem;
+    margin: 0;
+    margin-top: 0.5rem;
+}
+
+#opinions aside:first-of-type h3 {
+    font-family: Mea Culpa, cursive ;
+}
+
+#opinions aside:last-of-type h3 {
+    font-family: Charmonman, cursive;
+
+}
+
+#opinions aside:last-of-type:hover h3::before {
+    color: darkred;
+}
+#opinions aside:last-of-type:hover h3::after {
+    color: darkred;
+}
+
+
+#opinions aside:last-of-type h3::before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f28d";
+    font-size: 0.5rem;
+    font-weight: bolder;
+    font-weight: 900;
+    position: relative;
+    left: 5.85rem;
+    top: -0.5rem;
+    transition:color 500ms ease;
+    will-change: color;
+
+    
+
+}
+
+#opinions aside:last-of-type h3::after {
+    font-family: "Font Awesome 6 Free";
+    content: "\f28d";
+    font-size: 0.5rem;
+    font-weight: bolder;
+    font-weight: 900;
+    position: relative;
+    top: -0.5rem;
+    left: -11.18rem;
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+
+#opinions aside span {
+    display: block;
+    column-span: all;
+    text-align: center;
+    margin: 0.5rem;
+    font-weight: bold;
+}
+
+#opinions aside p {
+    font-size: 0.9rem;
+    text-indent: 0;
+    margin-bottom: 1rem;
+}
+#opinions aside img {
+    margin-bottom: 1rem;
+}
+
+#opinions aside img:hover {
+    margin-bottom: 1rem;
+    transform: none;
+}
+
+#opinions aside:first-of-type p:last-of-type {
+    font-size: 1.2rem;
+    text-align: center;
     margin-bottom: 0;
+}
+
+#opinions aside:last-of-type img {
+    float: right;
+    width: 50%;
+    margin-left: 0.5rem;
+}
+
+#opinions aside:last-of-type p:nth-last-of-type(2) {
+    font-size: 1.2rem;
+    text-align: center;
+}
+#opinions aside:last-of-type p:last-of-type {
+    text-align: center;
+}
+
+@media (max-width: 1250px) {
+    #opinions { 
+        grid-template-areas:"man1 man2"
+                            "man3 man4"
+                            "ad1  ad1"
+                            "ad2  ad2";
+        grid-template-columns: minmax(0, 450px) minmax(0, 450px);
+    }
+    #opinions article {
+        place-items: center;
+    }
+
+}
+
+
+/*fifth jupiiii*/
+#events {
+    display: grid;
+    grid-template-areas: "event1 event2"
+                         "purch  purch"
+                         "life   life";
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    position: relative;
+
+    padding: 4rem;
+}
+
+#events h2 {
+    display: block;
+    position: absolute;
+    font-size: 3rem;
+    right: 4rem;
+    top: 3rem;
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+#events h2::before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f133";
+    transition:color 500ms ease;
+    will-change: color;
+
+    font-weight: 100;
+    position: relative;
+    left: -0.5rem;
+    top: -0.3rem;
+}
+#events h2:hover::before {
+    color:darkred;
+}
+
+#events article {
+    display: flex;
+    flex-direction: column;
+    align-items: normal;
+}
+
+#events article p::first-letter {
+    font-size: 150%;
+    color:black;
+    font-style: bold;
+    font-weight: bolder;
+}
+
+#events h3 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+#events article h3{
+    order: 1;
+    text-align: left;
+    width: 60%;
+    margin-bottom: 1rem;
+} 
+
+#events article a {
+    order: 2;
+    width: 100%;
+
+}
+
+#events article a img {
+    object-fit: cover;
+    max-height: 300px;
+}
+
+#events article p{
+    order:3;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+#events article table{
+    order:4;
+    width: 100%;
+    margin: 0 auto;
+    padding: auto;
+}
+#events article tbody {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+}
+
+#events article tr {
+    width:  calc(23% + 1vw);
+    border: 2px solid grey;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 500ms ease, box-shadow 500ms ease;
+    will-change: background-color, box-shadow;
+}
+
+#events article tr:hover {
+    background-color: rgb(186, 176, 163);
+    box-shadow: 0 0 10px #333333;
+}
+
+
+#events article th {
+    font-size: 1.5rem;
+    color: transparent;
+}
+
+#events article th:before {
+    position: relative;
+    font-family: "Font Awesome 6 Free";
+    color: #333333;
+
+}
+
+#events article tr:first-of-type th:before {
+    content: "\f017";
+    left: 1.8rem;
+}
+
+#events article tr:nth-of-type(2) th:before {
+    content: "\f3c5";
+    left: 2rem;
+}
+
+#events article tr:last-of-type th:before {
+    content: "\f555";
+    left: 2.5rem;
+}
+
+
+#events article td {
+    font-size: 1rem;
+    text-align: center;
+}
+
+
+#events article:first-of-type {
+    grid-area: event1;
+}
+#events article:nth-of-type(2) {
+    grid-area: event2;
+}
+
+#events form {
+    grid-area: purch;
+    width: 100% ;
+    border-top: 2px dashed grey;
+    border-bottom: 2px dashed grey;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    display: grid;
+    grid-template-areas: "big  big  big  big  big"
+                         "tit1 tit2 tit3 tit4 ."
+                         "inp1 inp2 inp3 inp4 inp5";
+
+    grid-template-columns: 2fr 1fr 2fr 2fr 1fr;
+    column-gap: 1rem;
+}
+
+#events form h3{
+    grid-area: big;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+
+
+#events form label {
+    display: block;
+    width: 100%;
+}
+
+
+#events form label:nth-of-type(1) {
+    grid-area: tit1;
+}
+#events form label:nth-of-type(2) {
+    grid-area: tit2;
+}
+#events form label:nth-of-type(3) {
+    grid-area: tit3;
+}
+#events form label:nth-of-type(4) {
+    grid-area: tit4;
+}
+
+#events form select {
+    grid-area: inp1;
+    min-width: 150px;
+    height:2rem;
+    border: 2px solid grey;
+}
+
+
+#events form input:nth-of-type(1) {
+    grid-area: inp2;
+    padding-right: 0.5rem;
+    text-align: end;
+    border: 2px solid grey;
+}
+#events form input:nth-of-type(2) {
+    grid-area: inp3;
+}
+#events form input:nth-of-type(3) {
+    grid-area: inp4;
+}
+#events form input:nth-of-type(4) {
+    grid-area: inp5;
+    min-width: 0;
+}
+
+
+
+#events form input {
+    display: block;
+    min-width: 120px;
+    border: 2px solid #333333;
+    padding: 0;   
+
+}
+
+#events form input:invalid {
+    border: 2px solid darkred;
+    color: darkred;
+}
+
+#events form:has(input:invalid) input[type="submit"] {
+    border:2px solid darkred;
+    color: darkred;
+}
+
+input[type="submit"]:disabled {
+    border: 2px solid green !important;
+    color: green !important;
+    background-color: #f2f1f1;
+    opacity: 1 !important;
+}
+
+
+
+#events article:last-of-type {
+    grid-area: life;
+    display: initial;
+    columns: 2;
+    column-rule: 1px solid #ccc;
+    gap: 2rem;
+}
+
+
+#events article:last-of-type h3 {
+    font-size: 3rem;
+    column-span: all;
+    text-align: center;
+    width: 100%;
+}
+
+#events article:last-of-type img {
+    margin-top: 0.5rem;
+}
+
+
+/*esteeee velaaa ostaaavaaa */
+
+
+/* Inset border for ad section: a few pixels inside the section edges */
+section.ad::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;     /* adjust offset from the real border */
+    left: 0.5rem;    /* adjust offset from the real border */
+    right: 0.5rem;   /* adjust offset from the real border */
+    bottom: 0.5rem;  /* adjust offset from the real border */
+    border: 2px dashed #333333;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+section.ad::after {
+    font-family: "Font Awesome 6 Free";
+    content:"\f0c4";
+    position: absolute;
+    font-weight: 900;
+    left: 2rem;
+    top: 0;
+}
+
+section.ad {
+    
+
+    background-image: conic-gradient(white);
+
+    box-shadow: inset 0 0 400px #d1c8bf, 
+                inset 0 0 50px black,
+                0px 5px 10px black,
+                5px 0px 10px black,
+                0px -5px 10px black,
+                -5px 0px 10px black;
+
+    position: relative;
+
+
+    padding: 4rem;
+    display: grid;
+    grid-template-areas: "head head"
+                         "text text"
+                         "list video"
+                         "tex2 tex2";
+                    
+
+    grid-template-columns: 5fr 4fr;
+    font-family: Roboto, sans-serif;
+
+}
+
+section.ad p a:hover {
+    color: darkred;
+    text-decoration: underline;
+}
+
+section.ad p a:hover strong {
+    color: darkred;
+    text-decoration: underline;
+}
+
+section.ad p span {
+    display: inline-block;
+    
+}
+section.ad p:hover span::first-letter {
+    color: darkred;
+}
+
+@media (max-width: 1250px) {
+    section.ad { 
+        grid-template-areas:"head"
+                            "text"
+                            "list"
+                            "video"
+                            "tex2";
+        grid-template-columns: 1fr;
+        place-items: center;
+
+    }
+
+    section.ad .video-player {
+        width: 80%;
+    }
+}
+
+div.heading {
+    background: url("../img/ad/chess.png") no-repeat center/contain;
+    padding-top: 1.5rem;
+    grid-area: head;
+    width: 100%;
+    text-align: center;
+
+}
+
+.heading h2 {
+    text-align: center;
+    display: block;
+    text-shadow: 1px 1px 0 #9b7927, -1px -1px 0 #9b7927;
+
+    font-family: Rubik Glitch, cursive;
+    font-size: 2rem;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+
+.heading span {
+    font-weight: bold;
+    font-variant: small-caps;
+    text-transform: capitalize;
+    font-size: 1.2rem;
+
+}
+
+section.ad p {
+    font-size: 0.9rem;
+
+}
+
+section.ad p a{
+    text-decoration: none;
+    font-weight: bold;
+    color:black;
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+section.ad p a strong {
+    transition:color 500ms ease;
+    will-change: color;
+}
+
+section.ad p:first-of-type{
+    grid-area: text;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+section.ad dl {
+    counter-reset: count;
+    grid-area: list;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+section.ad dt::before {
+    content: counter(count)".";
+    margin-right: 0.5rem;
+}
+section.ad dt {
+    counter-increment: count;
+    display: inline;
+    font-weight: bold;
+    padding-bottom: 1rem;
+}
+section.ad dt::after {
+    content: " –";
+}
+
+section.ad dd {
+    display: inline;
+    margin-right:0;
+    margin-left: 0;
+    padding-bottom: 1rem;
+}
+
+section.ad dd::after{
+    content: "\A";
+    white-space: pre    ;
+}
+
+div.video-player {
+    grid-area: video;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    container-type: inline-size;
+    cursor: pointer;
+
+}
+
+
+div.video-player p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-variant: small-caps;
+    text-transform: capitalize;
+    text-align: end;
+    width: 100%;
+}
+div.video-player p:first-of-type {
+    order: 1;
+    margin: 0;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+
+.video-player video{
+    width: 100%;
+}
+
+
+.video-player:hover .video-controls{
+   opacity: 0.7;
+}
+
+
+.video-player .video-controls {
+    order: 2;
+    position: relative;
+    opacity: 0;
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 30;
+}
+
+.video-popup {
+    color: white;
+}
+
+
+
+.video-player .video-controls progress {
+    display: block;
+    position: absolute;
+    width: 100cqw;
+    height: 0.5rem;
+    bottom:5px;
+    pointer-events: auto;
+    border: none;
+    background: transparent;
+}
+.playpause {
+    position: absolute;
+    font-size: 0;
+    left: 0.3rem;
+    top: -2.7rem;
+    background: none;
+    border: transparent;
+}
+.playpause::after {
+    color:darkred;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 2px white);
+    z-index: 1222;
+}
+
+.video-player[data-state="paused"] .playpause::after {
+    content:"\f04b";
+}
+
+.video-player:not([data-state="paused"]) .playpause::after {
+    content: "\f04c";
+}
+
+.video-player .video-controls progress::-moz-progress-bar {
+    background: darkred;
+}
+
+.mute {
+    position: absolute;
+    font-size: 0;
+    background: none;
+    border: transparent;
+    top: -2.7rem;
+    left: 2.5rem;
+}
+
+.mute::after {
+    color:darkred;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.3rem;
+    filter: drop-shadow(0 0 2px white);
+    z-index: 1222;
+
+}
+
+.video-player[data-mute="muted"] .mute::after {
+    content:"\f6a9"
+}
+
+.video-player[data-mute="unmuted"] .mute::after {
+    content:"\f028"
+
+}
+
+.time {
+    color: darkred;
+    filter: drop-shadow(0 0 2px white);
+    position: absolute;
+    top: -2.6rem;
+    left: 5rem;
+}
+
+.fullscreen {
+    position: absolute;
+    font-size: 0;
+    background: none;
+    border: transparent;
+    top: -2.5rem;
+    right: 0.5rem;
+}
+
+.fullscreen::after {
+    content: "\f065";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: darkred;
+    filter: drop-shadow(0 0 2px white);
+    font-size: 1.5rem;
+}   
+
+.video-player video {
+    filter: grayscale(100%) sepia(50%);
+    transition: filter 500ms ease;
+}
+
+
+
+.video-player.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    z-index: 99999999999999912334312;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.video-player.fullscreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+}
+
+body.fullscreen {
+    overflow: hidden !important;
+}
+.video-player:hover video {
+    filter:none;
+}
+
+
+
+.video-player[data-state="paused"]::after {
+    opacity: 0.6;
+    content: "\f04b";
+    font-family: "Font Awesome 6 Free";
+    font-size: 5rem;
+    color: darkred;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px white);
+    font-weight: 900;
+    z-index: 2000;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+}
+
+
+div.video-content  {
+    order: 2;
+    width: 100%;
+}
+
+.video-player p:last-of-type {
+    order: 3;
+}
+
+
+section.ad > p:nth-of-type(2) {
+    grid-area: tex2;
+    text-indent: 0;
+    margin-bottom: 2rem;
+} 
+
+section.ad > p:last-of-type {
+    font-size: 1.2rem;
+    position: relative;
+    grid-column: 1/3 ;
+    font-weight: bold;
+    font-variant: small-caps;
+    text-transform: capitalize;
+    text-align: center;
+    text-indent: 0;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+section.ad > p:last-of-type::after{
+    content: "";
+    position: absolute;
+    width: 15rem;
+    height: 15rem;
+    right: -11rem;
+    bottom: -8rem;
+    transform: translateX(-50%);
+    background-image: url("../img/people/paul-sketch.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    mix-blend-mode: multiply;
+    opacity: 0.8;
+}
+
+/*more pages more suffering*/
+#celebrate {
+    display:flex;
+    flex-direction: column;
+    padding: 4rem;
+}
+#celebrate h2{
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 3rem;
+    padding: 0;
+    padding-left: 0;
+    margin-left: 0;
+    margin-right: 90%;
+    margin: 0;
+}
+
+#celebrate h2::after {
+    content: " \f79f";
+    font-weight: 900;
+    font-family: "Font Awesome 6 Free";
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+#celebrate h2:hover::after {
+    color: darkred;
+}
+
+#celebrate a strong {
+    transition:color 500ms ease;
+    will-change: color;
+}
+#celebrate a:hover strong {
+    color: darkred;
+    text-decoration: underline;
+}
+
+#celebrate article {
+    margin-top: 1rem;
+    column-count: 2;
+    column-rule: 1px solid #ccc;
+    gap: 2rem;
+    position: relative;
+
+}
+
+#celebrate img {
+    size: 100%;
+}
+
+#celebrate article h3 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+#celebrate article:first-of-type h3 {
+    position: absolute;
+    top: -4rem;
+    right: 0;
+}
+
+#celebrate article:first-of-type p:last-of-type {
+    column-span: all;
+    text-align: center;
+    font-size: 2rem;
+    font-style: italic;
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    border: 2px solid #333333;
+}
+
+#celebrate article a {
+    text-decoration: none;
+    color:black;
+}
+
+#celebrate article p {
+    font-size: 1.2rem;
+}
+
+#celebrate article p:first-of-type::first-letter {
+    font-size: 150%;
+    color:black;
+    font-weight: bold;
+}
+
+
+#celebrate aside {
+    border: 2px solid gray;
+    margin-top: 3rem;
+
+    background-image: url("../img/others/teddy8.png");
+    background-position: center center;
+    background-size: 24%;
+}
+
+#celebrate aside::before {
+    content: none;
+}
+
+#celebrate aside h3 {
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: normal;
+    font-family: 'EB Garamond', serif;
+    font-variant: normal;
+    margin-bottom: 2rem;
+}
+
+#celebrate aside p {
+    font-size: 1rem;
+    font-family: Roboto, sans-serif;
+    max-width: 800px;
+    text-indent: 0;
+    margin: auto;
+    margin-bottom: 1rem;
+
+}
+
+#celebrate aside p a {
+    text-decoration: none;
+    color: black;
+}
+
+/*ohh my gooood end is comin*/
+
+#editorial {
+    display:grid;
+    grid-template-areas: "title title rem"
+                         "kath lenny rem"
+                         "tony tony rem";
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 5fr 5fr ;
+    grid-column-gap: 2rem;
+    padding: 4rem;
+
+
+}
+    
+
+
+
+#editorial h2 {
+    display:inline-block;
+    width: fit-content;
+    grid-area: title;
+    font-size: 3rem;
+    margin: 0;
+    
+    
+}
+
+#editorial h2:hover::after {
+    color: darkred;
+}
+
+#editorial h2::after {
+    font-family: "Font Awesome 6 Free";
+    content: " \f305";
+    transition:color 500ms ease;
+    will-change: color;
+
+}
+
+#editorial > article {
+    position: relative;
+}
+
+#editorial > article:first-of-type{
+    grid-area: kath;
+    width: 100%;
+}
+
+#editorial > article:first-of-type img{
+    position: relative;
+    transition: filter 500ms ease;
+    will-change: filter;
+
+    transform: scaleX(-1);
+    left: -3rem;
+    max-height: 450px;
+    min-height: 425px;;
+    width: 100%;
+}
+
+
+#editorial > article:first-of-type h3{
+    position: absolute;
+    background-color: white;
+    background-clip: content-box;
+    z-index: 10;
+
+    border-bottom: 2px dotted grey;
+    border-left: 2px dotted grey;
+    padding: 0.5rem;
+    top:-2rem;
+    left:4.5rem;
+}
+
+
+#editorial > article:first-of-type blockquote {
+    position: absolute;
+    transition: background-color 500ms ease, box-shadow 500ms ease;
+    will-change: background-color, box-shadow;
+
+    padding:0.5rem;
+    border: 2px solid gray;
+    border-radius: 20px;
+    border-top-left-radius: 0;
+    text-indent:0;
+    top: -0.5rem;
+    left: 80%;
+    width: 110%;
+    font-size: 1rem;
+    z-index: 2;
+}
+
+#editorial > article:first-of-type blockquote::before {
+    content: "";
+    transition: filter 500ms ease;
+    will-change: filter;
+
+    width: 0;
+    position:absolute;
+    height: 0;
+    border-style: solid;
+    border-width: 30px 0 0 30px  ;
+    border-color:  grey transparent transparent transparent;
+    left: -2rem;
+    top:-0.1rem;
+}
+
+#editorial > article:nth-of-type(2){
+    grid-area: lenny;
+    position: relative;
+    width: 100%;
+}
+
+#editorial > article:nth-of-type(1):hover img {
+    filter:drop-shadow(0 0 10px black);
+}
+#editorial > article:nth-of-type(1):hover blockquote {
+    box-shadow: 0 0 3px black;
+    background-color: #cfc8ba;
+}
+
+#editorial > article:nth-of-type(1):hover blockquote::before {
+    filter: drop-shadow(-1px 0px 3px black);
+}
+
+#editorial > article:nth-of-type(2):hover img {
+    filter:drop-shadow(0 0 10px black);
+}
+#editorial > article:nth-of-type(2):hover blockquote {
+    box-shadow: 0 0 3px black;
+    background-color: #cfc8ba;
+}
+
+#editorial > article:nth-of-type(2):hover blockquote::after {
+    filter: drop-shadow(1px 0 3px black);
+}
+
+
+#editorial > article:nth-of-type(3):hover img {
+    filter:drop-shadow(0 0 10px black);
+}
+
+#editorial > article:nth-of-type(3):hover blockquote {
+    box-shadow: 0 0 3px black;
+    z-index: 100;
+    background-color: #cfc8ba;
+}
+
+#editorial > article:nth-of-type(3):hover blockquote::after {
+    filter: drop-shadow(0 -1px 3px black);
+}
+
+
+#editorial > article:nth-of-type(2) a {
+    width: 100%;
+}
+
+#editorial > article:nth-of-type(2) h3 {
+    position: absolute;
+    right: 0;
+    bottom:2.5rem;
+    padding:0.5rem;
+    border-top: 2px dotted gray;
+    border-left: 2px dotted gray;
+
+    background-color: white;
+    background-clip: content-box;
+    opacity: 0.6;
+    z-index: 10;
+}
+
+#editorial > article:nth-of-type(2) blockquote {
+    position: absolute;
+    padding:0.5rem;
+    border: 2px solid gray;
+    transition: background-color 500ms ease, box-shadow 500ms ease;
+    will-change: background-color, box-shadow;
+    z-index: 2;
+    border-radius: 20px;
+    border-top-right-radius: 0;
+    text-indent:0;
+    bottom: -3.5rem;
+    right: -1.5rem;
+    width: 200%;
+    font-size: 1rem;
+   
+}
+
+
+
+#editorial > article:nth-of-type(2) blockquote::after {
+
+    content: "";
+    width: 0;
+    position:inherit;
+    height: 0;
+    border-style: solid;
+    border-width:  0  0 30px 30px;
+    border-color:   transparent transparent grey transparent ;
+    transition: filter 500ms ease;
+    will-change: filter;
+
+    right: -0.1rem;
+    top: -2rem;
+}
+
+
+#editorial > article:nth-of-type(2) img {
+    position: relative;
+    max-height: 325px;
+    min-height: 300px;
+    width: 100%;
+    bottom: -7rem;
+    transition: filter 500ms ease;
+    will-change: filter;
+
+
+}
+
+#editorial article:nth-of-type(3){
+    grid-area: tony;
+    display: grid;
+    grid-template-columns: subgrid;
+    position: relative;
+}
+
+#editorial article:nth-of-type(3) blockquote {
+    grid-column: 1/2;
+    grid-row: 1/2;
+    position: relative;
+    top:3.5rem;
+    transition: background-color 500ms ease, box-shadow 500ms ease;
+    will-change: background-color, box-shadow;
+
+
+    padding:0.5rem;
+    border: 2px solid gray;
+    border-radius: 20px;
+    border-top-right-radius: 0;
+    text-indent:0;
+    font-size: 1rem;
+    width: 75%;
+    height: fit-content;
+
+}
+
+
+
+#editorial > article:nth-of-type(3) blockquote::after {
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width:  30px 30px 0 0;
+    border-color: grey transparent  transparent  transparent ;
+    transition: filter 500ms ease;
+    will-change: filter;
+
+    right: -2rem;
+    top:-0.15rem;
+}
+    
+#editorial > article:nth-of-type(3) a{
+    grid-column: 2/3;
+    grid-row: 1/2;
+    margin-top: 5rem;
+}
+
+#editorial > article:nth-of-type(3) img{
+    position: relative;
+    transition: filter 500ms ease;
+    will-change: filter;
+
+    right:0;
+    max-height: 400px;
+    min-height: 350px;
+    width: 100%;
+}
+
+#editorial > article:nth-of-type(3) h3{
+    position: absolute;
+    border-right: 2px dotted gray;
+    border-bottom: 2px dotted gray;
+    padding:0.5rem;
+    background-color: white;
+    background-clip: content-box;
+
+
+
+    left: 50%;
+    top:2rem;
+}
+
+
+#editorial aside {
+    grid-area: rem;
+    position: relative;
+}
+
+#editorial h3 {
+    font-size: 1.4rem;
+    opacity: 0.6;
+}
+
+
+
+#editorial > article img {
+    filter:drop-shadow(0 0 4px black);
+    box-shadow: none;
+    object-fit: cover;
+
+}
+
+#editorial aside {
+    background-color: #ebe8e5;
+    border: 5px double gray;
+    padding:0.5rem;
+}
+
+
+
+#editorial aside h3 {
+    font-size: 2rem;
+    margin-top: 0;
+    opacity: 1;
+    color: #333333;
+
+}
+
+#editorial aside img {
+    float: right;
+    width: 45%;
+    filter: sepia(200%) ;
+    margin: 0.5rem;
+    box-shadow: 0 0 4px black;
+    border: 5px double  rgb(122, 122, 84);
+    background: #333333;
+}
+
+#editorial aside h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+#editorial aside blockquote {
+    margin-top: 4rem;
+    font-family: 'EB Garamond', serif;
+    font-weight: normal;
+    font-style: italic;
+    padding-bottom: 5rem;
+    padding-top: 3rem;
+    font-size: 1.3rem;
+    background-image: url("../img/others/doe.png");
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-position-y: -2.5rem;
+    filter:grayscale(100%);
+
+}
+#editorial aside blockquote::after { 
+    position: absolute;
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    background: url("../img/others/snowman.png") no-repeat center/contain;
+    filter: grayscale(100%);
+
+    bottom: -5rem;
+    left: -2.5rem;
+    opacity: 0.4;
+}
+
+
+
+
+/*foooot */
+
+footer {
+    
+    background-image: conic-gradient(white);
+    box-shadow: inset 0 0 400px #d1c8bf, 
+                inset 0 0 40px black,
+                0px 5px 10px black,
+                5px 0px 10px black,
+                0px -5px 10px black,
+                -5px 0px 10px black;
+    position: relative;
+    padding: 4rem;
+    padding-bottom: 3rem;
+}
+
+footer blockquote {
+    text-align: center;
+    font-family: 'EB Garamond', serif;
+    font-weight: normal;
+    font-style: italic;
+    font-size: 2rem;
+    margin:0;
+}
+
+footer a {
+    text-decoration: none;
+    font-weight: bold;
+    color:black;
+}
+
+footer span {
+    text-align: center;
+    display: block;
+    margin:0.5rem;
+}
+
+footer address {
+    text-align: center;
+    margin-bottom: 1rem;
+
+}
+
+footer address a {
+    font-weight: normal;
+
+}
+
+footer a:hover {
+    color: darkred;
+    text-decoration: underline;
+}
+
+footer span:first-of-type{
+    position: absolute;
+    left:4rem;
+    bottom: 3rem;
+}
+
+footer span:nth-of-type(2) {
+    position:absolute;
+    right:4rem;
+    bottom: 3rem;
+} 
+
+footer img {
+    width: 1rem;
+    box-shadow: none;
+    filter: sepia(50%) grayscale(100%) drop-shadow(0 0 5px black);
+}
+
+#brandy {
+    display: none;
+}
+
+body.scrolled #brandy {
+    display: block;
+} 
+
+#brandy a {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    width: 4rem;
+    height: 4rem;
+    font-size: 2rem;
+    color:gray;
+    z-index: 10;
+    border: 2px solid grey;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    opacity: 0.7;
+
+}
+
+#brian.open {
+    opacity: 1;
+}
+
+#brian {
+    display: block;
+    opacity: 0;
+    transition: opacity 500ms ease;
+    will-change: opacity;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 500;
+    background-image: conic-gradient(white);
+    box-shadow: inset 0 0 400px #dad8c3, 
+                inset 0 0 40px black,
+                0px 0px 15px black;
+    padding: 1.5rem;
+    width: 30rem;
+    padding-left: 1rem;
+}
+
+#brian span strong{
+    display: block;
+    font-size: 1.5rem;
+}
+
+#brian span:last-of-type {
+    font-size: 1rem;
+    padding-top: 1rem;
+}
+#brian img {
+    float: left;
+    width: 8rem;
+    height: 7rem;
+    margin:0.5rem;
+
 }
 
