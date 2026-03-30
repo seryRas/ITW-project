@@ -778,7 +778,10 @@ main section {
     text-align: center;
 }
 
-@media (max-width: 1250px) {
+main {
+    container-type: inline-size;
+}
+@container (max-width: 1050px) {
     #opinions { 
         grid-template-areas:"man1 man2"
                             "man3 man4"
@@ -793,7 +796,7 @@ main section {
 }
 
 
-/*fifth jupiiii*/
+/*fifth*/
 #events {
     display: grid;
     grid-template-areas: "event1 event2"
@@ -1066,17 +1069,16 @@ input[type="submit"]:disabled {
 }
 
 
-/*esteeee velaaa ostaaavaaa */
+/*sixth */
 
 
-/* Inset border for ad section: a few pixels inside the section edges */
 section.ad::before {
     content: "";
     position: absolute;
-    top: 0.5em;     /* adjust offset from the real border */
-    left: 0.5rem;    /* adjust offset from the real border */
-    right: 0.5rem;   /* adjust offset from the real border */
-    bottom: 0.5rem;  /* adjust offset from the real border */
+    top: 0.5em;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
     border: 2px dashed #333333;
     border-radius: 6px;
     box-sizing: border-box;
@@ -1136,7 +1138,7 @@ section.ad p:hover span::first-letter {
     color: darkred;
 }
 
-@media (max-width: 1250px) {
+@container (max-width: 1050px) { /*@media*/
     section.ad { 
         grid-template-areas:"head"
                             "text"
@@ -1150,6 +1152,9 @@ section.ad p:hover span::first-letter {
 
     section.ad .video-player {
         width: 80%;
+    }
+    section.ad .video-player.fullscreen {
+        width: 100vw;
     }
 }
 
@@ -1377,7 +1382,7 @@ div.video-player p:first-of-type {
     right: 0.5rem;
 }
 
-.fullscreen::after {
+button.fullscreen::after {
     content: "\f065";
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
@@ -1391,7 +1396,9 @@ div.video-player p:first-of-type {
     transition: filter 500ms ease;
 }
 
-
+.video-player.fullscreen .video-controls progress {
+    top:-0.5rem;
+}
 
 .video-player.fullscreen {
     position: fixed;
@@ -1403,16 +1410,20 @@ div.video-player p:first-of-type {
     max-height: none;
     z-index: 99999999999999912334312;
     background-color: #000;
+    object-fit: contain;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
+.video-player.fullscreen p {
+    display: none;
+}
 
 .video-player.fullscreen video {
     width: 100%;
-    height: 100%;
-    object-fit: contain; 
+    height: auto;
+    object-fit: cover; 
 }
 
 body.fullscreen {
@@ -1486,7 +1497,7 @@ section.ad > p:last-of-type::after{
     opacity: 0.8;
 }
 
-/*more pages more suffering*/
+/*seventh*/
 #celebrate {
     display:flex;
     flex-direction: column;
@@ -1613,7 +1624,7 @@ section.ad > p:last-of-type::after{
     color: black;
 }
 
-/*ohh my gooood end is comin*/
+/*eighth?*/
 
 #editorial {
     display:grid;
@@ -2055,6 +2066,11 @@ footer span:nth-of-type(2) {
     right:4rem;
     bottom: 3rem;
 } 
+
+footer span:nth-of-type(2):hover img {
+    filter: drop-shadow(0 0 5px black);
+    box-shadow: none;
+}
 
 footer img {
     width: 1rem;
