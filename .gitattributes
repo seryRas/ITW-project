@@ -1,0 +1,3 @@
+# Course-provided template files (exclude from GitHub language stats)
+index.html linguist-vendored
+js/* linguist-vendored
